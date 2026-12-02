@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a little something for you ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Homemade+Apple&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- custom cursor (desktop) -->
+  <div class="cursor" id="cursor"></div>
+  <canvas id="fx"></canvas>
+  <audio id="song" loop preload="auto"></audio>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <span class="for">for <em data-bind="name"></em></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="sound" id="soundBtn" aria-label="Music on or off">
+      <span class="eq"><i></i><i></i><i></i><i></i></span><small id="soundLabel">sound off</small>
+    </button>
+  </header>
+  <p class="chapter" id="chapter"></p>
+
+  <main class="stage" id="stage">
+
+    <!-- ============ 1. INTRO ============ -->
+    <section class="screen active" id="intro" data-label="hello">
+      <img class="float-photo fp1" data-photo="0" alt="">
+      <img class="float-photo fp2" data-photo="2" alt="">
+      <div class="intro-text">
+        <p class="mono kicker split" data-bind="introKicker"></p>
+        <h1 class="hero">
+          <span class="line split" data-bind="titleTop"></span>
+          <span class="line italic split" data-bind="titleBottom"></span>
+        </h1>
+        <p class="sub" data-bind="introSub"></p>
+      </div>
+      <button class="hold" id="holdBtn" aria-label="Hold to open your surprise">
+        <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle class="ring" id="holdRing" cx="60" cy="60" r="54"/></svg>
+        <span class="hold-heart">♥</span>
+        <span class="mono hold-label" id="holdLabel">hold to open</span>
+      </button>
+    </section>
+
+    <!-- ============ 2. WHERE IT BEGAN ============ -->
+    <section class="screen" id="begin" data-label="where it began">
+      <div class="begin-head">
+        <p class="mono kicker">chapter one</p>
+        <h2 class="title"><span data-bind="beginTitle"></span></h2>
+        <p class="mono hint">drag the photos around ↗</p>
+      </div>
+      <div class="board" id="board">
+        <figure class="pola" data-photo-fig="0"><img data-photo="0" alt=""><figcaption data-cap="0"></figcaption></figure>
+        <figure class="pola" data-photo-fig="1"><img data-photo="1" alt=""><figcaption data-cap="1"></figcaption></figure>
+        <figure class="pola" data-photo-fig="2"><img data-photo="2" alt=""><figcaption data-cap="2"></figcaption></figure>
+      </div>
+      <button class="next-btn" data-go="hub"><span>continue</span><svg viewBox="0 0 40 12"><path d="M0 6h38M32 1l6 5-6 5"/></svg></button>
+    </section>
+
+    <!-- ============ 3. HUB ============ -->
+    <section class="screen" id="hub" data-label="for you">
+      <div class="player">
+        <div class="sleeve" id="sleeve">
+          <img data-photo="3" alt="">
+          <span class="mono sleeve-title" data-bind="songTitle"></span>
+        </div>
+        <button class="record" id="record" aria-label="Play our song">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="98" class="rec-body"/>
+            <circle cx="100" cy="100" r="80" class="groove"/><circle cx="100" cy="100" r="66" class="groove"/>
+            <circle cx="100" cy="100" r="52" class="groove"/><circle cx="100" cy="100" r="30" class="rec-label"/>
+            <circle cx="100" cy="100" r="3" fill="#F7F4EE"/>
+            <path d="M100 74 a26 26 0 0 1 22 12" class="shine"/>
+          </svg>
+        </button>
+        <p class="mono play-hint" id="playHint">tap the record ♪</p>
+      </div>
+
+      <nav class="menu">
+        <p class="mono kicker">pick one</p>
+        <button class="menu-item" data-go="gift"><span class="mono">01</span><span class="mi-text">a gift for you</span><span class="arrow">→</span></button>
+        <button class="menu-item" data-go="letter"><span class="mono">02</span><span class="mi-text">a letter for you</span><span class="arrow">→</span></button>
+        <button class="menu-item" data-go="memories"><span class="mono">03</span><span class="mi-text">our memories</span><span class="arrow">→</span></button>
+        <button class="menu-item last" data-go="finale"><span class="mono">04</span><span class="mi-text">one last thing</span><span class="arrow">♥</span></button>
+      </nav>
+    </section>
+
+    <!-- ============ 4. GIFT ============ -->
+    <section class="screen" id="gift" data-label="a gift">
+      <p class="mono kicker center" id="giftHint">tap the box</p>
+      <div class="gift-scene">
+        <svg class="giftbox draw-svg" id="giftBox" viewBox="0 0 220 220" role="button" aria-label="Open the gift">
+          <g id="lid">
+            <path class="draw" d="M110 62 C80 20 52 34 66 52 C74 62 96 62 110 62 C124 62 146 62 154 52 C168 34 140 20 110 62"/>
+            <rect class="draw" x="34" y="62" width="152" height="34" rx="4"/>
+            <path class="draw" d="M100 62v34M120 62v34"/>
+          </g>
+          <rect class="draw" x="44" y="96" width="132" height="104" rx="4"/>
+          <path class="draw" d="M100 96v104M120 96v104"/>
+        </svg>
+
+        <svg class="cake draw-svg" id="cake" viewBox="0 0 220 220" role="button" aria-label="Blow out the candle">
+          <path class="draw" d="M40 196 h140"/>
+          <rect class="draw" x="52" y="140" width="116" height="56" rx="6"/>
+          <path class="draw" d="M52 156 q14 12 29 0 q14 12 29 0 q14 12 29 0 q14 12 29 0"/>
+          <rect class="draw" x="68" y="100" width="84" height="40" rx="6"/>
+          <path class="draw" d="M68 114 q10 9 21 0 q10 9 21 0 q10 9 21 0 q10 9 21 0"/>
+          <path class="draw" d="M110 100 V70"/>
+          <g id="flame"><path class="flame" d="M110 48 q-10 12 -3 19 q3 3 6 0 q7 -7 -3 -19z"/></g>
+          <g id="smoke"><path class="smoke" d="M110 66 q-7 -7 0 -12 q7 -6 0 -12 q-7 -6 0 -12"/></g>
+        </svg>
+      </div>
+      <p class="wish split" id="wish" data-bind="giftWish"></p>
+      <button class="back-btn" data-go="hub">← back</button>
+    </section>
+
+    <!-- ============ 5. LETTER ============ -->
+    <section class="screen" id="letter" data-label="a letter">
+      <p class="mono kicker center" id="letterHint">tap the envelope</p>
+      <div class="env" id="env" role="button" aria-label="Open the letter">
+        <svg class="draw-svg env-svg" viewBox="0 0 300 200">
+          <rect class="draw" x="4" y="4" width="292" height="192" rx="6"/>
+          <path class="draw" d="M4 196 L120 104 M296 196 L180 104"/>
+          <path class="draw flap" id="flap" d="M4 6 L150 118 L296 6"/>
+        </svg>
+        <span class="seal">♥</span>
+      </div>
+      <article class="paper" id="paper">
+        <p class="mono kicker">to <span data-bind="name"></span>,</p>
+        <p class="paper-text" id="paperText"></p>
+        <p class="sign">— <span data-bind="from"></span></p>
+      </article>
+      <button class="back-btn" data-go="hub">← back</button>
+    </section>
+
+    <!-- ============ 6. MEMORIES ============ -->
+    <section class="screen" id="memories" data-label="our memories">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="photos">photos</button>
+        <button class="tab" data-tab="reasons">reasons</button>
+        <button class="tab" data-tab="coupons">coupons</button>
+        <span class="tab-pill" id="tabPill"></span>
+      </div>
+
+      <!-- photos: swipe cards -->
+      <div class="pane active" id="pane-photos">
+        <div class="deck" id="deck"></div>
+        <p class="mono hint center">swipe or drag the card ⇆</p>
+      </div>
+
+      <!-- reasons -->
+      <div class="pane" id="pane-reasons">
+        <p class="mono kicker center"><span data-bind="reasonsTitle"></span></p>
+        <p class="reason-num mono" id="reasonNum"></p>
+        <p class="reason" id="reasonText"></p>
+        <button class="pill-btn" id="nextReason">another one ♥</button>
+      </div>
+
+      <!-- coupons: scratch cards -->
+      <div class="pane" id="pane-coupons">
+        <p class="mono hint center">scratch to reveal ✦</p>
+        <div class="coupons" id="coupons"></div>
+      </div>
+
+      <button class="back-btn" data-go="hub">← back</button>
+    </section>
+
+    <!-- ============ 7. FINALE ============ -->
+    <section class="screen" id="finale" data-label="the end">
+      <img class="float-photo fp3" data-photo="4" alt="">
+      <div class="finale-text">
+        <p class="mono kicker" data-bind="finaleKicker"></p>
+        <h2 class="hero small"><span class="line split" data-bind="finaleTitle"></span><span class="line italic split" data-bind="name"></span></h2>
+        <button class="pill-btn" id="replay">start again ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
